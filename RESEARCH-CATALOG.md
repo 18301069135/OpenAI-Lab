@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | 01 | Symphony | [openai/symphony](https://github.com/openai/symphony) | 将项目任务转为隔离的自主编程执行流程 | P0 |
 | 02 | Codex | [openai/codex](https://github.com/openai/codex) | 终端编程智能体、工具使用和执行机制 | P0 |
-| 03 | Skills | [openai/skills](https://github.com/openai/skills) | Codex 技能目录、技能组织和复用 | P0 |
+| 03 | Skills（已弃用） | [openai/skills](https://github.com/openai/skills) | 旧版技能目录，仅作历史参考；当前技能/插件示例以 openai/plugins 为准 | P2 |
 | 04 | Plugins | [openai/plugins](https://github.com/openai/plugins) | Codex 插件示例与能力扩展 | P1 |
 | 05 | OpenAI CLI | [openai/openai-cli](https://github.com/openai/openai-cli) | 命令行使用 Responses、结构化输出、图片和语音能力 | P1 |
 | 06 | Tunnel Client | [openai/tunnel-client](https://github.com/openai/tunnel-client) | 将私有或本机 MCP 服务安全连接到外部 AI 服务 | P0 |

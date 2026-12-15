@@ -25,6 +25,7 @@
 
 ## 目录
 
+- [首批项目清单与运行顺序](docs/first-batch-projects.md)
 - [研究项目总清单](RESEARCH-CATALOG.md)
 - [研究方法与流程](docs/research-method.md)
 - [AI 编写证据判定规则](docs/ai-authorship-evidence.md)
