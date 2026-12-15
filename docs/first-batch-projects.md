@@ -14,7 +14,26 @@
 
 首批完成后，再决定是否深入研究其余项目。每个项目都必须形成实际运行记录，不能只看 README 就标记为已运行。
 
-## 二、首批 10 个项目
+## 首批项目维护状态
+
+按 2026-12-15 最近代码提交核查：**4 个活跃、3 个低频维护、3 个历史参考**。历史参考不等于完全不能运行，而是不要把它们作为新系统的默认依赖。完整依据见 [维护状态核查表](maintenance-status.md)。
+
+| 项目 | 最近代码提交 | 状态 |
+|---|---|---|
+| Codex CLI | 2026-12-15 | 活跃 |
+| Codex Plugins | 2026-12-14 | 活跃 |
+| Symphony | 2026-09-15 | 低频维护 |
+| Euphony | 2026-04-22 | 历史参考 |
+| Agents SDK Python | 2026-12-15 | 活跃 |
+| ChatKit Advanced Samples | 2026-08-01 | 低频维护 |
+| OpenAI CUA Sample App | 2026-10-19 | 低频维护 |
+| Evals | 2026-04-14 | 历史参考 |
+| Guardrails Python | 2026-12-15 | 活跃 |
+| Privacy Filter | 2026-04-22 | 历史参考 |
+
+准备下载/运行前必须重新检查仓库归档状态、最近提交、Release、README、许可证和安全公告。状态只是核查日快照，不是长期承诺。
+
+## 二、首批 10 个项目（按维护状态调整）
 
 ### A. AI 工作空间与开发协作
 
@@ -38,11 +57,11 @@
 |---|---|---|---|---|---|
 | 5 | Agents SDK Python | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 研究主子智能体、工具调用、任务交接、人工参与和执行跟踪 | Python 3.10+；示例需要配置模型服务 API Key。SDK 声明支持 OpenAI 接口及多种其他模型提供方 | Agent、Tools、Handoffs、Guardrails、Sessions、Tracing、Sandbox 和 Human-in-the-loop |
 | 6 | ChatKit Advanced Samples | [openai/openai-chatkit-advanced-samples](https://github.com/openai/openai-chatkit-advanced-samples) | 一套示例里包含客服、新闻检索和地铁地图等业务交互，适合研究业务助手界面 | FastAPI + Vite/React；需要 Python 工具链、uv、Node/npm 和 API Key，调用模型会产生费用 | 后端工具如何查业务数据、前端如何呈现地图/选择器/业务卡片、前后端如何交换状态 |
-| 7 | Testing Agent Demo | [openai/openai-testing-agent-demo](https://github.com/openai/openai-testing-agent-demo) | 研究 AI 能否像测试人员一样操作页面、执行测试步骤并观察结果 | Next.js + Node 服务 + Playwright + 示例商城；需要 API Key，模型调用会产生费用 | 测试用例如何提供、AI 如何操作浏览器、如何判断成功失败、如何保留测试证据 |
+| 7 | OpenAI CUA Sample App | [openai/openai-cua-sample-app](https://github.com/openai/openai-cua-sample-app) | 研究 AI 如何通过 Playwright 操作浏览器，或通过 PyAutoGUI 操作桌面，并根据界面反馈继续执行 | Node.js 22.20.0、pnpm 10.26.0；需要 OpenAI API Key，运行会产生费用；自带虚构的预约、看板和绘图实验场景 | 持续执行环境、截图与动作循环、浏览器/桌面两种执行方式、任务中断、运行记录和结果核验 |
 
 **业务研究重点：** ChatKit 示例里的 Customer Support 和 Metro Map 优先体验。不要只看聊天窗口，要观察 AI 如何查询数据、改变业务状态、调用工具以及把结果展示成可操作界面。
 
-**安全限制：** Testing Agent 使用的 Computer Use 能力处于预览阶段。只在自带的示例商城和虚构数据中测试，不要用于真实登录账号、生产系统或高风险业务。
+**安全限制：** CUA Sample App 会进行真实 API 调用。只在仓库自带的虚构预约、看板和绘图场景中测试；不要用于真实登录账号、生产系统或高风险业务。桌面操作示例会控制实验桌面，不要在有真实文件和账号的日常桌面直接运行。
 
 ### D. 测评与安全治理
 
@@ -67,6 +86,7 @@
 | Whisper | [openai/whisper](https://github.com/openai/whisper) | 本地语音识别、录音转写和语音测试数据准备 | 语音专项，首批先把主链路跑通 |
 | Realtime Console | [openai/openai-realtime-console](https://github.com/openai/openai-realtime-console) | 实时语音、WebRTC、事件查看和调试 | 需要实时 API Key，单独安排语音专项 |
 | GPT-OSS | [openai/gpt-oss](https://github.com/openai/gpt-oss) | 开放权重模型本地部署、推理和工具使用 | 需要独立评估模型文件、推理框架和运行成本，不与应用框架混在第一轮 |
+| Testing Agent Demo | [openai/openai-testing-agent-demo](https://github.com/openai/openai-testing-agent-demo) | 旧版 AI 浏览器测试流程示例 | 最近代码提交为 2025-06-17，列为历史参考；只有需要比较旧实现时再运行 |
 
 ## 四、旧 Skills 仓库说明
 
@@ -82,7 +102,7 @@
 | 设备 | 首批任务 | 原因 |
 |---|---|---|
 | MacBook Pro M5 128GB | Privacy Filter；后续 Whisper、GPT-OSS；Euphony 本地会话文件查看 | 适合本地模型、语音和较大内存实验 |
-| Windows 11 开发机 | ChatKit Advanced Samples、Testing Agent Demo、Agents SDK、Evals、Guardrails | 便于结合现有 Java/Vue 开发工作流，运行前端、后端和浏览器测试 |
+| Windows 11 开发机 | ChatKit Advanced Samples、OpenAI CUA Sample App、Agents SDK、Evals、Guardrails | 便于结合现有 Java/Vue 开发工作流，运行前端、后端和浏览器测试 |
 | 两台设备均可 | Codex、Plugins、Symphony（仅测试仓库） | 主要研究工具使用、任务流程和工程协作方式 |
 
 实际运行前仍需逐项核对系统版本、依赖和硬件要求；设备分工是建议，不是已验证的兼容性结论。
@@ -93,7 +113,7 @@
 2. 运行 Euphony，先用公开样例或脱敏后的本地会话文件观察执行过程。
 3. 运行 Privacy Filter，优先验证本地脱敏，不调用云端模型。
 4. 运行 Agents SDK 和 ChatKit 示例，先做最小请求，确认 API 费用。
-5. 运行 Testing Agent，只测试示例商城。
+5. 运行 OpenAI CUA Sample App，只测试内置虚构实验场景。
 6. 运行 Evals 和 Guardrails，先用少量测试数据验证流程，再扩大测试集。
 7. 最后评估 Symphony 的 Elixir 参考实现，只在独立测试仓库中尝试。
 

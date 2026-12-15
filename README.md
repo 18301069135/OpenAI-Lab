@@ -28,6 +28,7 @@
 - [首批项目清单与运行顺序](docs/first-batch-projects.md)
 - [研究项目总清单](RESEARCH-CATALOG.md)
 - [研究方法与流程](docs/research-method.md)
+- [项目维护状态核查](docs/maintenance-status.md)
 - [AI 编写证据判定规则](docs/ai-authorship-evidence.md)
 - [安全与许可证要求](docs/safety-and-license.md)
 - [项目研究报告模板](templates/project-research-template.md)
@@ -36,6 +37,16 @@
 - `research/`：项目研究报告
 - `experiments/`：本地安装、运行和验证记录
 - `sources/`：源码获取说明；原则上不把上游源码复制进本仓库
+
+## 项目维护状态
+
+- 活跃
+- 低频维护
+- 历史参考
+- 已归档
+- 待核查
+
+维护状态与研究状态分开记录。每次下载或运行前，先核查最近代码提交、Release、归档状态、README、许可证和安全公告。详见 [维护状态核查](docs/maintenance-status.md)。
 
 ## 研究状态
 
