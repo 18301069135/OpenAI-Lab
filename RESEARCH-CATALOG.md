@@ -111,18 +111,7 @@
 
 ## 首轮建议运行顺序
 
-1. Symphony
-2. Codex
-3. ChatKit Advanced Samples
-4. CS Agents Demo
-5. Support Agent Demo
-6. Testing Agent Demo
-7. Realtime Solar System
-8. Euphony
-9. Privacy Filter
-10. Whisper
-11. GPT-OSS
-12. Snap-O（先核对 macOS 版本要求）
+以 [首批项目清单](docs/first-batch-projects.md) 为准，先研究 Codex、Plugins、Agents SDK Python、Guardrails Python。详见 [研究目标与实战路线](docs/research-roadmap.md)。旧 Testing Agent Demo 仅作历史参考。
 
 ## 每个项目研究后补充
 

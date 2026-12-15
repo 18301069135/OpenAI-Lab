@@ -1,9 +1,11 @@
-# 上游源码获取说明
+# 上游源码与本地实验目录
 
-本仓库不保存 OpenAI 上游源码副本。需要运行某个项目时，在本机单独克隆：
+研究仓库只保存研究计划、文档和经审查可公开的成果，不保存上游源码或本地实验运行环境。
 
-    mkdir -p ~/OpenAI-Lab/source/openai
-    cd ~/OpenAI-Lab/source/openai
-    git clone https://github.com/openai/<repository>.git
+建议在同一级目录建立三个互相独立的目录：
 
-研究报告记录对应的仓库 URL、Commit SHA 和许可证。不要把上游源码未经审查地复制到本仓库，也不要提交密钥或敏感数据。
+- OpenAI-Lab：本 GitHub 研究仓库。
+- OpenAI-Lab-upstream：克隆各项目上游源码；例如 openai/codex。
+- OpenAI-Lab-experiments：独立实验应用和临时运行数据。
+
+路径根据实际本机环境确定。每次下载前先核查维护状态、许可证及运行条件，记录固定 Commit。不要将上游源码或实验目录嵌套进研究仓库。公开研究记录中仅使用相对路径或目录名称，不发布个人绝对路径、内部地址、密钥、敏感日志或真实业务数据。
